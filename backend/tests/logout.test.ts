@@ -1,5 +1,5 @@
 import { assertEquals } from '@std/assert';
-import { Router } from '@oak/oak';
+import { Application, Router } from '@oak/oak';
 import logoutModule from '../Routes/v1/Jellyfin/logout.ts';
 import { authMiddleware } from '../Routes/MainRouter.ts';
 import { createTestJwt, testRequest, TEST_SECRET } from './test_helpers.ts';
@@ -68,4 +68,28 @@ Deno.test('logout rejects a forged token', async () => {
 
   assertEquals(status, 401);
   assertEquals(body?.message, 'Invalid token.');
+});
+
+// ── Logout works behind a TLS-terminating proxy ──────────────────────────────
+
+Deno.test('logout clears the cookie when served over a proxied host', async () => {
+  Deno.env.set('JWT_SECRET', TEST_SECRET);
+  const app = new Application({ proxy: true });
+  app.use(makeLogoutRouter().routes());
+
+  const response = await app.handle(new Request('http://pldyn.example/logout', {
+    method: 'POST',
+    headers: {
+      Cookie: `pldyn-auth=${await createTestJwt()}`,
+      'X-Forwarded-Proto': 'https',
+      'X-Forwarded-Host': 'pldyn.example',
+    },
+  }));
+
+  assertEquals(response!.status, 200);
+  await response!.body?.cancel();
+  assertEquals(
+    response!.headers.get('set-cookie'),
+    'pldyn-auth=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Secure'
+  );
 });
