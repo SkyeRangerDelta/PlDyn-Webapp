@@ -1,3 +1,11 @@
+# [1.2.0-E.2](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.2.0-E.1...v1.2.0-E.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* Clear the session cookie on logout behind HTTPS ([f68aa96](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/f68aa961868f56206f8c82443ba745fbc952cb5c))
+* Load saved settings into the settings page ([47d390e](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/47d390e4d52c5215332845b9bf0fad9c54e05255))
+
 # [1.2.0-E.1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.1.1-E.1...v1.2.0-E.1) (2026-12-30)
 
 
