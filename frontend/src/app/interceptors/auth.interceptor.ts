@@ -58,7 +58,8 @@ export class AuthInterceptor implements HttpInterceptor {
     // Cookie is sent automatically by the browser — no header injection needed
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === 401) {
+        // A 401 from a public endpoint (e.g. a wrong password) is not an expired session
+        if (isProtectedEndpoint && error.status === 401) {
           // Token is invalid or expired - logout and redirect
           console.warn('401 Unauthorized - logging out user');
           this.notificationService.showError('Session expired. Please log in again.');

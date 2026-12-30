@@ -61,7 +61,7 @@ async function sendLoginRequest( user: string, pass: string ): Promise<JellyfinA
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Emby-Authorization': `MediaBrowser Client="PlDyn-Webapp", Device="${ Deno.hostname() }", DeviceId="${ Deno.hostname() }", Version="1.0"`
+      'Authorization': `MediaBrowser Client="PlDyn-Webapp", Device="${ Deno.hostname() }", DeviceId="${ Deno.hostname() }", Version="1.0"`
       },
     body: JSON.stringify({
       Username: user,
@@ -78,7 +78,7 @@ async function sendLoginRequest( user: string, pass: string ): Promise<JellyfinA
   }
 
   if ( !response.ok ) {
-    console.error( '[Jellyfin] Authentication failed: unexpected error' );
+    console.error( `[Jellyfin] Authentication failed: Jellyfin returned HTTP ${ response.status }` );
     return {
       status: 500,
       message: 'Internal Server Error'

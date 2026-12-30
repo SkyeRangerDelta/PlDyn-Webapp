@@ -31,7 +31,7 @@ export async function triggerMusicLibraryRefresh(
 
   const jellyfinHost = Deno.env.get('JELLYFIN_HOST') || 'http://localhost:8096';
   const headers = {
-    'X-Emby-Token': jellyfinToken,
+    'Authorization': `MediaBrowser Token="${jellyfinToken}"`,
     'Content-Type': 'application/json'
   };
 
