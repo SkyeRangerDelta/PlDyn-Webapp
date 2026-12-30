@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject, catchError, firstValueFrom, map, Observable, of } from 'rxjs';
 import { AuthResult } from '../customTypes';
 
@@ -84,7 +84,7 @@ export class AuthService {
             success: true
           } as AuthResult;
         }),
-        catchError( (error: any) => {
+        catchError( (error: HttpErrorResponse) => {
             console.error( error );
 
             try {
@@ -97,12 +97,27 @@ export class AuthService {
             this.authState.next( false );
 
             return of({
-              status: 500,
-              message: 'Internal server error',
+              status: error.status,
+              message: this.getLoginErrorMessage( error.status ),
               success: false
             } as AuthResult );
         })
       );
+  }
+
+  private getLoginErrorMessage( status: number ): string {
+    switch ( status ) {
+      case 0:
+        return 'Unable to reach the server';
+      case 401:
+        return 'Incorrect username or password';
+      case 429:
+        return 'Too many login attempts. Try again later.';
+      case 500:
+        return 'Internal server error';
+      default:
+        return `Login failed (HTTP ${ status })`;
+    }
   }
 
   logout() {
