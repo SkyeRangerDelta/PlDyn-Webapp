@@ -70,7 +70,7 @@ body:not(.theme-default):not(.theme-lcars47) {
 
 /* Dark theme overrides for settings page select (legacy) */
 app-settings .mat-mdc-select-value-text {
-  color: var(--input-fg) !important;
+  color: var(--on-surface) !important;
 }
 
 app-settings .mat-mdc-select-arrow {

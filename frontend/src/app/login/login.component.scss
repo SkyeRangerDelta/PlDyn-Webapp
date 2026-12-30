@@ -64,11 +64,11 @@ mat-form-field {
   input {
     padding: 10px;
     border-radius: 8px;
-    color: var(--input-fg) !important;
+    color: var(--on-surface) !important;
   }
 
   mat-label {
-    color: var(--input-fg);
+    color: var(--on-surface);
   }
 }
 

@@ -42,6 +42,15 @@
     }
   }
 
+  .dashboard-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dashboard-actions__spacer {
+    flex: 1 1 auto;
+  }
+
   .contributions-totals {
     font-size: 0.9rem;
     color: var(--on-surface-muted);
@@ -81,6 +90,10 @@
         height: 100%;
         border-radius: 4px;
         background: var(--on-surface-faint);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
       }
 
       .song-count {
@@ -181,6 +194,15 @@
   }
 }
 
+:host-context(body.theme-default) .dashboard-actions button {
+  border-radius: var(--button-radius);
+
+  &:disabled {
+    background-color: var(--on-surface-faint);
+    color: var(--on-surface-soft);
+  }
+}
+
 :host-context(body.theme-lcars47) {
   .media-dashboard {
     background: transparent;
@@ -211,11 +233,7 @@
   }
   .contributions-section .media-item .cover-placeholder {
     background: linear-gradient(135deg, var(--accent-4) 0%, var(--accent-2) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: rgba(0, 0, 0, 0.45);
-    font-size: 2rem;
   }
   .contributions-section .media-item .song-count {
     background: var(--accent);

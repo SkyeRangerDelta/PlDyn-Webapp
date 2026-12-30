@@ -22,10 +22,13 @@ $elbow-extend: 1.4rem;    /* how far the elbow extends past the bar height */
 .bracket__top-elbow,
 .bracket__bottom-elbow,
 .bracket__top-bar,
-.bracket__bottom-bar,
+.bracket__footer-label,
+.bracket__bottom-cap,
 .bracket__sidebar { display: none; }
 
-.bracket__content { display: contents; }
+/* The bottom bar can hold projected controls, so it must stay visible. */
+.bracket__content,
+.bracket__bottom-bar { display: contents; }
 
 /* ===== LCARS theme: render the frame ===== */
 :host-context(body.theme-lcars47) { display: block; }
@@ -284,6 +287,7 @@ $elbow-extend: 1.4rem;    /* how far the elbow extends past the bar height */
 
 /* Right-end cap for the bottom bar (rendered as a flex item after the slot) */
 :host-context(body.theme-lcars47) .bracket__bottom-cap {
+  display: block;
   height: 100%;
   width: calc(#{$bar-h} * 0.9);
   background: var(--accent);
