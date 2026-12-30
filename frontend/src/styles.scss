@@ -31,6 +31,7 @@ body.theme-lcars47 {
   padding-bottom: calc(var(--lcars-chrome-footer-h) + var(--lcars-chrome-elbow-extend) + 0.75rem);
   padding-right: 1.25rem;
   box-sizing: border-box;
+  height: auto;  /* let long content grow the body so it clears the footer bar */
   min-height: 100vh;
 }
 
