@@ -1,3 +1,10 @@
+## [1.2.1-E.1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.2.0...v1.2.1-E.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* Make album year and artist fields visible in the editor ([f0866c5](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/f0866c5bb9fcb95a2b6a8d65c02f9fa4b9160792))
+
 # [1.2.0](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 
