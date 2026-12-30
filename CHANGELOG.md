@@ -1,3 +1,26 @@
+# [1.2.0](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* Clear the session cookie on logout behind HTTPS ([f68aa96](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/f68aa961868f56206f8c82443ba745fbc952cb5c))
+* Keep LCARS footer from covering page content ([e333805](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/e3338055561e67fbae8b806a5270c670a225a063))
+* Load saved settings into the settings page ([47d390e](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/47d390e4d52c5215332845b9bf0fad9c54e05255))
+* Load theme styles under the security policy ([6ab8ec8](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/6ab8ec876c653a157c7e42be4aecf1f78538953c))
+* Restore default theme controls and contrast ([e13c597](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/e13c59721e1f01bd56bc8d94c25137809df2ba01))
+* Stop reporting wrong passwords as expired sessions ([b87c20b](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/b87c20b12d715f07bc3760ce35e0c83ba6571b05))
+* Style dropdowns to match the LCARS theme ([66fcf91](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/66fcf91a276e8297ef4a14eaf60b001654d32f4c))
+* Support newer Deno timer types ([2fb0f62](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/2fb0f62be0c1690e3855431b92618b46ff20b2c3))
+* Use standard Authorization header for Jellyfin ([4584cfe](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/4584cfe4e9e4f41410a5c3e4ae79a7617abdbc54))
+
+
+### Features
+
+* Added LCARS Theme ([58c6f6d](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/58c6f6dabf1e6bda5af815372cc7048a706f091d))
+* Added nicer interior brackets ([00d9df9](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/00d9df9a09f1465f779e8d70b3aba62d9e19fbea))
+* Reordered color toning ([5056936](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/5056936b5aee566c211b1e03cf342392ef6b4ad4))
+* Stylized media editor ([a8cc796](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/a8cc79637c3b48a8793ac1d2b5da42a5a3707b3f))
+
 # [1.2.0-E.2](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.2.0-E.1...v1.2.0-E.2) (2026-12-30)
 
 
