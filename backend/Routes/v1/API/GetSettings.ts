@@ -26,7 +26,7 @@ router
     ctx.response.body = {
       status: 200,
       message: 'Success',
-      settings: settingsRes,
+      settings: settingsRes?.clientSettings ?? null,
       success: true
     } as ClientSettingsResult;
   });
