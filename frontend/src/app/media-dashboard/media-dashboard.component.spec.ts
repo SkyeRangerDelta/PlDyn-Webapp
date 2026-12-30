@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MediaDashboardComponent } from './media-dashboard.component';
+import { LcarsBracketComponent } from '../lcars-bracket/lcars-bracket.component';
 import { MaterialModule } from '../material_module';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
@@ -10,7 +11,7 @@ describe('MediaDashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MediaDashboardComponent],
+      declarations: [MediaDashboardComponent, LcarsBracketComponent],
       imports: [
         MaterialModule,
         HttpClientTestingModule

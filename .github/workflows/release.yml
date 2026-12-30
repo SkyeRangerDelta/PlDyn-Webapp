@@ -98,3 +98,74 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # After a master release, carry it back into Experimental so prerelease
+  # versions stay ahead of the released one and the experimental image is current.
+  sync-experimental:
+    runs-on: ubuntu-latest
+    needs: [release, publish]
+    if: github.ref_name == 'master' && needs.release.outputs.new_release == 'true'
+
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      VERSION: ${{ needs.release.outputs.new_version }}
+
+    steps:
+      # A PAT is required: pushes made with GITHUB_TOKEN do not trigger workflows,
+      # and a merge commit on Experimental has to trigger its own release run.
+      - uses: actions/checkout@v4
+        with:
+          ref: Experimental
+          fetch-depth: 0
+          token: ${{ secrets.WEBAPP_RELEASE_TOKEN }}
+
+      - name: Merge release into Experimental
+        id: sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if ! git merge --no-edit -m "Merge release v$VERSION into Experimental" "v$VERSION"; then
+            # Both branches rewrite these files on every release, so version and
+            # changelog conflicts are expected. Anything else needs a human.
+            for file in $(git diff --name-only --diff-filter=U); do
+              case "$file" in
+                CHANGELOG.md) strategy=--union ;;
+                frontend/package.json|backend/deno.json) strategy=--ours ;;
+                *) echo "::error::Conflict in $file. Merge v$VERSION into Experimental manually."; exit 1 ;;
+              esac
+              git show ":1:$file" > "$RUNNER_TEMP/base"
+              git show ":2:$file" > "$RUNNER_TEMP/ours"
+              git show ":3:$file" > "$RUNNER_TEMP/theirs"
+              git merge-file -p "$strategy" "$RUNNER_TEMP/ours" "$RUNNER_TEMP/base" "$RUNNER_TEMP/theirs" > "$file"
+              git add "$file"
+            done
+            git commit --no-edit
+          fi
+
+          git push origin HEAD:Experimental
+
+          # Identical branches: no prerelease will be built, so reuse the release image.
+          if [[ "$(git rev-parse HEAD)" == "$(git rev-parse "v$VERSION^{commit}")" ]]; then
+            echo "identical=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.sync.outputs.identical == 'true'
+
+      - uses: docker/login-action@v3
+        if: steps.sync.outputs.identical == 'true'
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Point the experimental image at the release
+        if: steps.sync.outputs.identical == 'true'
+        run: |
+          docker buildx imagetools create \
+            --tag "$REGISTRY/$IMAGE_NAME:experimental" \
+            "$REGISTRY/$IMAGE_NAME:$VERSION"

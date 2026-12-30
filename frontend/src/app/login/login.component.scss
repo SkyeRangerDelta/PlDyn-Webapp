@@ -1,5 +1,3 @@
-@use '../../styles/colors';
-
 // Centering the login container
 .login-container {
   display: flex;
@@ -11,21 +9,28 @@
   background-position: center;
 }
 
+.login-card { display: contents; }
+.login-header { display: none; }
+
 .login-subtext {
   margin-bottom: 1.5rem;
   font-size: 1rem;
-  color: rgba(colors.$text-color, 0.7);
+  color: var(--on-surface-muted);
+  font-family: var(--font-ui);
+  text-transform: var(--text-transform-ui);
+  letter-spacing: var(--letter-spacing-ui);
 }
 
 // Semi-transparent overlay to focus on the login form
 .overlay {
-  background-color: colors.$background-color;
+  background-color: var(--surface);
   padding: 2rem;
-  border-radius: 12px;
+  border-radius: var(--panel-radius);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   text-align: center;
   align-content: center;
   width: 20%;
+  color: var(--on-surface);
 }
 
 // Login form styling
@@ -38,10 +43,12 @@ form {
 
 // Login header
 h1 {
-  font-family: 'Courier New', Courier, monospace;
-  color: colors.$text-color;
+  font-family: var(--font-display);
+  color: var(--on-surface);
   font-size: 2rem;
   margin-bottom: 1rem;
+  text-transform: var(--text-transform-ui);
+  letter-spacing: var(--letter-spacing-ui);
 }
 
 // Input fields
@@ -49,7 +56,7 @@ mat-form-field {
   width: 100%;
 
   .mat-form-field-wrapper {
-    background-color: colors.$input-background;
+    background-color: var(--input-bg);
     border-radius: 8px;
     padding: 4px;
   }
@@ -57,11 +64,11 @@ mat-form-field {
   input {
     padding: 10px;
     border-radius: 8px;
-    color: colors.$input-background !important;
+    color: var(--on-surface) !important;
   }
 
   mat-label {
-    color: colors.$input-background;
+    color: var(--on-surface);
   }
 }
 
@@ -82,14 +89,131 @@ mat-form-field {
 
 // Submit button styling
 button {
-  color: colors.$text-color !important;
+  color: var(--button-fg) !important;
   padding: 12px 0;
   border: none;
-  border-radius: 25px;
+  border-radius: var(--button-radius);
   cursor: pointer;
   transition: background-color 0.3s ease;
+  font-family: var(--font-ui);
+  text-transform: var(--text-transform-ui);
+  letter-spacing: var(--button-letter-spacing);
 
   &:hover {
-    background-color: colors.$button-hover !important;
+    background-color: var(--button-hover-bg) !important;
+  }
+}
+
+/* ===== LCARS theme: minimal, form-friendly LCARS styling — no bracket frame ===== */
+:host-context(body.theme-lcars47) {
+  .login-container {
+    align-items: center;
+    height: auto;
+    min-height: 70vh;
+    padding-block: 2rem;
+  }
+
+  .login-card {
+    display: flex;
+    flex-direction: column;
+    width: clamp(22rem, 36%, 32rem);
+    gap: 0;
+  }
+
+  /* Top LCARS pill header: title segment, transparent fill, tag segment */
+  .login-header {
+    display: flex;
+    align-items: stretch;
+    gap: 0.3rem;
+    height: 1.85rem;
+    margin-bottom: 0.6rem;
+  }
+  .login-header__label {
+    background: var(--accent);
+    color: #000;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+    flex: 0 0 auto;
+  }
+  .login-header__fill {
+    flex: 1 1 auto;
+    background: var(--accent);
+    min-width: 0;
+  }
+  .login-header__tag {
+    background: var(--primary);
+    color: #000;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+    flex: 0 0 auto;
+  }
+
+  /* Drop the surface card — sit directly on the page background. */
+  .overlay {
+    width: 100%;
+    background: transparent;
+    color: var(--on-surface);
+    border-radius: 0;
+    border: 0;
+    padding: 0.5rem 0;
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .overlay h1 {
+    color: var(--accent);
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.6rem;
+  }
+
+  .login-subtext {
+    margin-bottom: 1.5rem;
+    color: var(--on-surface-muted);
+  }
+
+  .jellyfin-warning {
+    background-color: rgba(255, 153, 0, 0.12);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  form {
+    gap: 1rem;
+    width: 100%;
+  }
+
+  /* SUBMIT button rendered as a wide LCARS pill — distinct primary action. */
+  .login-submit {
+    margin-top: 0.5rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--button-fg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    width: 100%;
+  }
+
+  .login-submit:hover:not(:disabled) {
+    background: var(--button-hover-bg);
   }
 }

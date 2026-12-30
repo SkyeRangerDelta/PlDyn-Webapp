@@ -1,16 +1,13 @@
-@use '../../styles/colors';
-@use 'sass:color';
-
 /* Styles for the table layout */
 .media-uploader-music {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 1rem;
-  background-color: colors.$background-color;
-  color: colors.$text-color;
-  border: 2px solid colors.$button-background;
-  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--panel-radius);
   max-width: 80%;
   margin: 1rem auto;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -25,46 +22,53 @@
     }
 
     th, td {
-      border: 1px solid colors.$button-background;
+      border: 1px solid var(--border-strong);
       padding: 0.5rem;
       text-align: left;
     }
 
     th {
-      background-color: colors.$button-background;
-      color: colors.$text-color;
+      background-color: var(--accent);
+      color: var(--button-fg);
+      font-family: var(--font-display);
+      text-transform: var(--text-transform-ui);
+      letter-spacing: var(--letter-spacing-ui);
     }
 
     td {
-      background-color: colors.$row-background;
-      color: colors.$text-color;
+      background-color: var(--row-bg);
+      color: var(--on-surface);
 
       input {
         width: 90%;
         padding: 0.5rem;
         border: none;
         background-color: transparent;
-        color: colors.$text-color;
+        color: var(--on-surface);
       }
     }
   }
 
   /* Styles for the buttons */
   button {
-    padding: 0.5rem 1rem;
-    background-color: colors.$button-background;
-    color: colors.$text-color;
+    padding: var(--button-padding-y) var(--button-padding-x);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--button-radius);
     cursor: pointer;
     transition: background-color 0.3s ease;
+    font-family: var(--font-ui);
+    text-transform: var(--text-transform-ui);
+    letter-spacing: var(--button-letter-spacing);
 
     &:hover {
-      background-color: colors.$button-hover;
+      background-color: var(--button-hover-bg);
+      color: var(--button-hover-fg);
     }
 
     &:disabled {
-      background-color: rgba(colors.$button-background, 0.5);
+      background-color: var(--row-bg-hover);
       cursor: not-allowed;
     }
   }
@@ -72,14 +76,14 @@
   .remove-btn {
     padding: 0.35rem 0.6rem;
     background-color: transparent;
-    color: colors.$primary-color;
-    border: 1px solid colors.$primary-color;
-    border-radius: 4px;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--button-radius);
     font-size: 0.8rem;
     line-height: 1;
 
     &:hover {
-      background-color: rgba(#cc3333, 0.2);
+      background-color: rgba(204, 51, 51, 0.2);
       border-color: #cc3333;
       color: #ff8080;
     }
@@ -88,16 +92,20 @@
 
 .custom-uploader {
   display: inline-block;
-  padding: 0.5rem 1rem;
+  padding: var(--button-padding-y) var(--button-padding-x);
   cursor: pointer;
-  background-color: colors.$button-background;
-  color: colors.$text-color;
+  background-color: var(--button-bg);
+  color: var(--button-fg);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--button-radius);
   transition: background-color 0.3s ease;
+  font-family: var(--font-ui);
+  text-transform: var(--text-transform-ui);
+  letter-spacing: var(--button-letter-spacing);
 
   &:hover {
-    background-color: colors.$button-hover;
+    background-color: var(--button-hover-bg);
+    color: var(--button-hover-fg);
   }
 
   .fa-spinner {
@@ -135,7 +143,7 @@ input[type="file"] {
   }
 
   &.drag-over {
-    outline: 2px dashed colors.$primary-color;
+    outline: 2px dashed var(--primary);
     outline-offset: -2px;
   }
 }
@@ -161,7 +169,7 @@ input[type="file"] {
   font-size: 0.875rem;
 
   .progress-text {
-    color: colors.$text-color;
+    color: var(--on-surface);
     opacity: 0.9;
     white-space: nowrap;
   }
@@ -169,13 +177,13 @@ input[type="file"] {
   .progress-bar-inline {
     width: 120px;
     height: 8px;
-    background-color: rgba(colors.$button-background, 0.3);
+    background-color: var(--row-bg-hover);
     border-radius: 4px;
     overflow: hidden;
 
     .progress-bar {
       height: 100%;
-      background: colors.$primary-color;
+      background: var(--primary);
       transition: width 0.3s ease;
       border-radius: 4px;
     }
@@ -184,12 +192,12 @@ input[type="file"] {
 
 // Album header row styling
 .album-header-row {
-  background-color: color.adjust(colors.$button-background, $lightness: 10%);
+  background-color: var(--row-bg-album-header);
   font-weight: bold;
-  border-bottom: 2px solid colors.$button-background;
+  border-bottom: 2px solid var(--border-strong);
 
   td {
-    background-color: color.adjust(colors.$button-background, $lightness: 10%);
+    background-color: var(--row-bg-album-header);
     padding: 0.75rem 0.5rem;
   }
 
@@ -202,10 +210,10 @@ input[type="file"] {
   .album-field-input {
     width: 90%;
     padding: 0.5rem;
-    border: 1px solid colors.$text-color;
-    background-color: rgba(colors.$background-color, 0.8);
-    color: colors.$text-color;
-    border-radius: 4px;
+    border: 1px solid var(--on-surface);
+    background-color: var(--surface-overlay-80);
+    color: var(--on-surface);
+    border-radius: var(--input-radius);
   }
 }
 
@@ -220,18 +228,266 @@ input[type="file"] {
     padding: 0.5rem;
     border: none;
     background-color: transparent;
-    color: colors.$text-color;
+    color: var(--on-surface);
   }
 
   .readonly-field {
-    color: colors.$text-color;
-    opacity: 0.7;
+    color: var(--on-surface-muted);
     font-style: italic;
     padding-left: 0.5rem;
   }
 }
 
 .song-row:hover {
-  background-color: color.adjust(colors.$row-background, $lightness: 5%);
+  background-color: var(--row-bg-alt);
 }
 
+/* ============================================================
+ * LCARS theme — music editor as an LCARS data grid.
+ * Goals: less orange, more color variety, clean cell rhythm, drop
+ * heavy grid borders in favor of subtle row dividers, periwinkle
+ * column headers like a typical LCARS data grid.
+ * ============================================================ */
+:host-context(body.theme-lcars47) {
+  /* Outer panel: drop the orange box. The chrome around the page
+   * provides enough framing. */
+  .media-uploader-music {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.5rem 0;
+    max-width: none;
+    margin: 0;
+    gap: 0.75rem;
+  }
+
+  /* ---- Add Songs / Upload buttons: distinct LCARS pills ---- */
+  .custom-uploader {
+    background: var(--primary);            /* peach */
+    color: #000;
+    border-radius: 999px;
+    padding: 0.55rem 1.4rem;
+    box-shadow: none;
+  }
+  .custom-uploader:hover { background: var(--button-hover-bg); }
+
+  .add-content-btns .upload-btn,
+  #submit-btn {
+    background: var(--accent);             /* orange */
+    color: #000;
+    border-radius: 999px;
+    padding: 0.55rem 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+  .add-content-btns .upload-btn:disabled,
+  #submit-btn:disabled {
+    background: var(--surface-2);
+    color: var(--on-surface-faint);
+  }
+
+  /* ---- Table layout ---- */
+  .media-uploader-music table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* Drop every inter-cell border — replace with row dividers below. */
+  .media-uploader-music table th,
+  .media-uploader-music table td {
+    border: 0;
+    padding: 0.5rem 0.65rem;
+  }
+
+  /* ---- Column header row (thead): periwinkle LCARS data-grid header ---- */
+  .media-uploader-music table th {
+    background: var(--accent-2);           /* periwinkle */
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0;
+    border-bottom: 2px solid var(--accent-4); /* purple accent line under header */
+  }
+  /* Rounded ends on the header row */
+  .media-uploader-music table thead tr th:first-child {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+    padding-left: 1.25rem;
+  }
+  .media-uploader-music table thead tr th:last-child {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+    padding-right: 1.25rem;
+  }
+
+  /* ---- Album header rows: LCARS section-header band ----
+   * Capsule ends match the column-header row above. The empty first
+   * cell becomes an orange marker tag ("ALBUM"); the album-name cell
+   * carries the title in display type; year/album-artist render as
+   * embedded pill inputs; the cover cell is distinct.
+   */
+  .album-header-row td,
+  .media-uploader-music table:nth-of-type(n) .album-header-row td {
+    background: var(--primary);            /* peach base */
+    color: #000;
+    border-bottom: 0;
+    padding: 0.55rem 0.65rem;
+  }
+
+  /* Capsule left/right ends across the whole album row */
+  .album-header-row td:first-child {
+    background: var(--accent);             /* orange marker */
+    color: #000;
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+    padding: 0;
+    width: 3.25rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    position: relative;
+  }
+  /* The "ALBUM" marker label rendered via ::after — keeps the template
+   * untouched so the cell can stay empty in markup. */
+  .album-header-row td:first-child::after {
+    content: 'ALBUM';
+    display: inline-block;
+  }
+
+  .album-header-row td:last-child {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+    padding-right: 1rem;
+  }
+
+  /* Small visual gutter between the cover cell and the album name run. */
+  .album-header-row .cover-cell {
+    background: var(--accent-4);           /* purple accent for the cover slot */
+    padding: 0.25rem 0.6rem;
+  }
+  .album-header-row .cover-cell .cover-img {
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Album name — bigger, LCARS display type, single line. */
+  .album-name-cell {
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    padding-left: 1.25rem;
+  }
+
+  /* Year / Album-artist as visible inline pill inputs */
+  .album-field-input {
+    background: rgba(0, 0, 0, 0.22);
+    color: #000;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    width: 88%;
+    transition: background 0.15s ease;
+
+    &::placeholder { color: rgba(0, 0, 0, 0.55); }
+    &:hover { background: rgba(0, 0, 0, 0.32); }
+    &:focus {
+      background: #000;
+      color: var(--on-surface);
+      outline: 0;
+    }
+  }
+
+  /* ---- Song rows: dark base, peach text, subtle dividers ---- */
+  .song-row td {
+    background: var(--surface);
+    color: var(--on-surface);
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .song-row:hover td {
+    background: var(--row-bg-alt);
+  }
+  .song-row .song-field-input {
+    background: transparent;
+    color: var(--on-surface);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    font-family: var(--font-ui);
+  }
+  .song-row .song-field-input:focus {
+    background: var(--surface-elevated);
+    border-color: var(--accent-2);
+    outline: 0;
+  }
+  /* Year / Album Artist read-only display: drop italic, keep muted */
+  .song-row .readonly-field {
+    color: var(--on-surface-muted);
+    font-style: normal;
+    padding-left: 0.6rem;
+  }
+
+  /* ---- Indent the title column on song rows for readability ---- */
+  .song-row td:nth-child(2) { padding-left: 1.5rem; }
+
+  /* ---- Remove button: compact red icon pill ---- */
+  .remove-btn {
+    background: transparent;
+    color: var(--accent-3);
+    border: 1px solid var(--accent-3);
+    border-radius: 999px;
+    width: 1.85rem;
+    height: 1.85rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+  .remove-btn:hover {
+    background: var(--accent-3);
+    color: #000;
+  }
+
+  /* ---- Status text: small peach LCARS pill ---- */
+  .upload-progress-line {
+    margin-top: 1rem;
+  }
+  .upload-progress-line .progress-text {
+    background: var(--primary);
+    color: #000;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+    opacity: 1;
+  }
+  .upload-progress-line .progress-bar-inline {
+    background: var(--surface-2);
+    border-radius: 999px;
+    height: 0.6rem;
+    width: 160px;
+  }
+  .upload-progress-line .progress-bar {
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  /* Cover cell tightening — single 50×50 image doesn't need a wide cell. */
+  .cover-cell { padding: 0.35rem 0.5rem; }
+}
