@@ -1,3 +1,12 @@
+## [1.1.1-E.1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.1.0...v1.1.1-E.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* Stop reporting wrong passwords as expired sessions ([b87c20b](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/b87c20b12d715f07bc3760ce35e0c83ba6571b05))
+* Support newer Deno timer types ([2fb0f62](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/2fb0f62be0c1690e3855431b92618b46ff20b2c3))
+* Use standard Authorization header for Jellyfin ([4584cfe](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/4584cfe4e9e4f41410a5c3e4ae79a7617abdbc54))
+
 # [1.1.0](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.0.2...v1.1.0) (2026-03-17)
 
 
