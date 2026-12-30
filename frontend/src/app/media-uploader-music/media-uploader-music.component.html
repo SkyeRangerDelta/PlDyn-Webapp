@@ -38,19 +38,22 @@
       <tbody>
         <tr class="album-header-row">
           <td></td>
-          <td colspan="5" class="album-name-cell">
+          <td colspan="4" class="album-name-cell">
             <strong>{{ group.albumName }}</strong>
           </td>
           <td>
             <input type="number"
               [ngModel]="group.year"
               (ngModelChange)="updateAlbumField(group.albumName, 'year', $event)"
+              aria-label="Album year"
               class="album-field-input" />
           </td>
+          <td></td>
           <td>
             <input
               [ngModel]="group.albumArtist"
               (ngModelChange)="updateAlbumField(group.albumName, 'albumArtist', $event)"
+              aria-label="Album artist"
               class="album-field-input" />
           </td>
           <td colspan="2"></td>

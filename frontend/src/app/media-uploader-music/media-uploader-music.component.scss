@@ -38,14 +38,6 @@
     td {
       background-color: var(--row-bg);
       color: var(--on-surface);
-
-      input {
-        width: 90%;
-        padding: 0.5rem;
-        border: none;
-        background-color: transparent;
-        color: var(--on-surface);
-      }
     }
   }
 
@@ -347,7 +339,6 @@ input[type="file"] {
     border-top-left-radius: 999px;
     border-bottom-left-radius: 999px;
     padding: 0;
-    width: 3.25rem;
     text-align: center;
     font-family: var(--font-display);
     font-weight: 700;

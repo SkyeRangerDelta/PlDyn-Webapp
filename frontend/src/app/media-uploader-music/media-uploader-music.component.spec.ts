@@ -505,6 +505,37 @@ describe('MediaUploaderMusicComponent', () => {
     });
   });
 
+  // ── Album header fields ───────────────────────────────────────────────────
+
+  describe('album year field', () => {
+    let input: HTMLInputElement;
+
+    beforeEach(() => {
+      document.body.classList.add('theme-default');  // field styles use theme variables
+      component.songs = [
+        makeSong({ fileName: 'a.mp3', year: 0 }),
+        makeSong({ fileName: 'b.mp3', year: 0 }),
+      ];
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      input = fixture.nativeElement.querySelector('input[aria-label="Album year"]');
+    });
+
+    afterEach(() => document.body.classList.remove('theme-default'));
+
+    it('should be visibly styled as a field', () => {
+      expect(getComputedStyle(input).borderTopStyle).toBe('solid');
+    });
+
+    it('should set the year on every track and enable the upload', () => {
+      expect(component.isFormValid()).toBeFalse();
+      input.value = '2019';
+      input.dispatchEvent(new Event('input'));
+      expect(component.songs.map(s => s.year)).toEqual([2019, 2019]);
+      expect(component.isFormValid()).toBeTrue();
+    });
+  });
+
   // ── onSongAlbumChange ─────────────────────────────────────────────────────
 
   describe('onSongAlbumChange', () => {
