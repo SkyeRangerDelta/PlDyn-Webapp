@@ -145,6 +145,74 @@ body.theme-lcars47 {
     color: var(--accent);
   }
 
+  /* Trigger: solid LCARS pill with dark text, matching the button segments. */
+  .mat-mdc-form-field-type-mat-select {
+    --mat-form-field-outlined-container-shape: 20px;
+    --mat-form-field-outlined-outline-color: transparent;
+    --mat-form-field-outlined-hover-outline-color: transparent;
+    --mat-form-field-outlined-focus-outline-color: var(--primary);
+    --mat-select-trigger-text-font: var(--font-ui);
+
+    .mat-mdc-text-field-wrapper {
+      background: var(--accent-2);
+      border-radius: 20px;
+    }
+    .mat-mdc-text-field-wrapper:hover {
+      filter: brightness(1.1);
+    }
+    .mat-mdc-select-value-text,
+    .mat-mdc-select-arrow {
+      color: #000 !important;
+    }
+    .mat-mdc-select-value-text {
+      font-weight: 600;
+      text-transform: var(--text-transform-ui);
+      letter-spacing: var(--button-letter-spacing);
+    }
+  }
+
+  /* Panel: stacked LCARS bars, one per option. */
+  div.mat-mdc-select-panel {
+    margin-block: 0.3rem;
+    padding: 0;
+    background: #000;
+    border-radius: 20px;
+    box-shadow: 0 0 0 0.3rem #000;
+
+    .mat-mdc-option {
+      min-height: 2.25rem;
+      padding-inline: 1rem;
+      background: var(--primary);
+
+      & + .mat-mdc-option {
+        margin-top: 0.3rem;
+      }
+      .mdc-list-item__primary-text {
+        color: #000;
+        font-family: var(--font-ui);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: var(--text-transform-ui);
+        letter-spacing: var(--button-letter-spacing);
+      }
+      &:hover,
+      &.mat-mdc-option-active {
+        background: var(--accent-2);
+      }
+      &.mdc-list-item--selected {
+        background: var(--accent);
+      }
+      &.mdc-list-item--selected:hover,
+      &.mdc-list-item--selected.mat-mdc-option-active {
+        filter: brightness(1.15);
+      }
+      .mat-pseudo-checkbox {
+        --mat-pseudo-checkbox-minimal-selected-checkmark-color: #000;
+        color: #000;
+      }
+    }
+  }
+
   /* ---------- Dialog ---------- */
   --mdc-dialog-container-color: var(--dialog-bg);
   --mdc-dialog-subhead-color: var(--on-surface);
