@@ -12,3 +12,6 @@ CLAUDE.md
 
 # Node Modules
 /node_modules/
+
+# IDE
+.idea/db-forest-config.xml
