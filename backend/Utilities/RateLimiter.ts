@@ -90,7 +90,7 @@ export class RateLimiter {
    * @param intervalMs How often to run cleanup (default 5 minutes).
    * @returns The timer ID (for clearing in tests or shutdown).
    */
-  startCleanupScheduler(intervalMs = 5 * 60_000): number {
+  startCleanupScheduler(intervalMs = 5 * 60_000): ReturnType<typeof setInterval> {
     return setInterval(() => this.cleanup(), intervalMs);
   }
 
