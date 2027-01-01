@@ -67,6 +67,15 @@ export function buildId3Tag(song: AudioFile, cover: { mimeType: string; data: Ui
   );
 }
 
+/**
+ * Write every byte at the current position; a single write() may be partial.
+ * Avoid file.writable here: under Deno 2.9.10 its data silently never reached the file.
+ */
+async function writeAll(file: Deno.FsFile, data: Uint8Array): Promise<void> {
+  let written = 0;
+  while (written < data.length) written += await file.write(data.subarray(written));
+}
+
 /** Append an ID3 tag to a WAV file in place, without loading the audio into memory. */
 export async function appendId3Chunk(wavPath: string, tag: Uint8Array): Promise<void> {
   using file = await Deno.open(wavPath, { read: true, write: true });
@@ -88,12 +97,10 @@ export async function appendId3Chunk(wavPath: string, tag: Uint8Array): Promise<
   const riffSize = end + chunk.length - 8;
   if (riffSize > 0xffffffff) throw new Error('WAV file is too large to tag.');
 
-  const writer = file.writable.getWriter();
-  await writer.write(chunk);
-  writer.releaseLock();
+  await writeAll(file, chunk);
 
   const sizeField = new Uint8Array(4);
   new DataView(sizeField.buffer).setUint32(0, riffSize, true);
   await file.seek(4, Deno.SeekMode.Start);
-  await file.write(sizeField);
+  await writeAll(file, sizeField);
 }
