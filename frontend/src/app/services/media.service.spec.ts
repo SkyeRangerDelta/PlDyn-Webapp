@@ -1,3 +1,5 @@
+import { HttpEventType } from '@angular/common/http';
+import { DeleteResponse, FinalizeUploadResponse } from '../customTypes';
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { MediaService } from './media.service';
@@ -21,6 +23,52 @@ describe('MediaService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+
+  describe('uploading', () => {
+    it('should send the file as form data and report progress events', () => {
+      const types: number[] = [];
+      service.uploadSingleFile(new File(['x'], 'a.wav')).subscribe(e => types.push(e.type));
+
+      const req = httpMock.expectOne('/api/v1/jellyfin/upload');
+      expect((req.request.body as FormData).get('files')).toEqual(jasmine.any(File));
+      req.event({ type: HttpEventType.UploadProgress, loaded: 1, total: 2 });
+      req.flush({ status: 200, uploadData: [] });
+      expect(types).toContain(HttpEventType.UploadProgress);
+      expect(types).toContain(HttpEventType.Response);
+    });
+
+    it('should report a failed clear instead of throwing', () => {
+      let result: DeleteResponse | undefined;
+      service.clearMedia('a.wav').subscribe(r => (result = r));
+
+      const req = httpMock.expectOne('/api/v1/jellyfin/clear');
+      expect(req.request.body).toEqual({ fileName: 'a.wav' });
+      req.flush({ message: 'Error removing temp file.' }, { status: 500, statusText: 'Error' });
+      expect(result).toEqual({ status: 500, message: 'Error removing temp file.', error: true });
+    });
+
+    it('should pass through a partially successful finalize', () => {
+      const response = {
+        status: 207, message: 'Processed 1/2', error: false, processedCount: 1,
+        failedFiles: [{ fileName: 'b.wav', errorType: 'metadata_write', errorMessage: 'Processing failed.' }],
+      };
+      let result: FinalizeUploadResponse | undefined;
+      service.finalizeUpload([]).subscribe(r => (result = r));
+
+      httpMock.expectOne('/api/v1/jellyfin/finalize').flush(response, { status: 207, statusText: 'Multi-Status' });
+      expect(result).toEqual(response as FinalizeUploadResponse);
+    });
+
+    it('should surface the server message when finalize fails', () => {
+      let result: FinalizeUploadResponse | undefined;
+      service.finalizeUpload([]).subscribe(r => (result = r));
+
+      httpMock.expectOne('/api/v1/jellyfin/finalize')
+        .flush({ message: 'All files failed to process' }, { status: 500, statusText: 'Error' });
+      expect(result?.error).toBeTrue();
+      expect(result?.message).toBe('All files failed to process');
+    });
   });
 
   describe('searchCoverArt', () => {

@@ -4,6 +4,7 @@ backend/.env
 
 # Temp data
 temp
+backend/coverage/
 
 # AI Toolings
 .claude/
