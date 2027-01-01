@@ -12,6 +12,7 @@ import { cleanTempFolders, startTempCleanupScheduler } from "./Utilities/IOUtili
 import { TempFileWatcher } from "./Utilities/TempFileWatcher.ts";
 import { RateLimiter } from "./Utilities/RateLimiter.ts";
 import { TicketStore } from "./Utilities/TicketStore.ts";
+import { serveFrontend } from "./Utilities/StaticFiles.ts";
 
 // Env
 await load( { export: true } );
@@ -157,19 +158,8 @@ app.use( rateLimiter.middleware() );
 // Set Routes
 app.use( MainRouter.routes(), MainRouter.allowedMethods() );
 
-app.use( async (ctx, next) => {
-  const indexPath = join( Deno.cwd(), 'frontend/dist/webapp/browser' );
-
-  try {
-    await ctx.send({
-      root: indexPath,
-      index: 'index.html',
-    });
-  }
-  catch {
-    await next();
-  }
-} );
+// Serve the frontend
+app.use( serveFrontend( join( Deno.cwd(), 'frontend/dist/webapp/browser' ) ) );
 
 // Error handler
 app.use( async ctx => {
