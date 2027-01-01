@@ -36,6 +36,11 @@ module.exports = function (config) {
       },
     ],
     beforeMiddleware: ['serveMediaAssets'],
+    coverageReporter: {
+      dir: path.join(__dirname, 'coverage'),
+      subdir: '.',
+      reporters: [{ type: 'html' }, { type: 'text-summary' }],
+    },
     customLaunchers: {
       BraveHeadless: {
         base: 'ChromeHeadless',
