@@ -4,6 +4,7 @@
 
 import { AudioFile } from "../Types/API_ObjectTypes.ts";
 import { isSafeFileName } from "./IOUtilities.ts";
+import { appendId3Chunk, buildId3Tag } from "./WavTagger.ts";
 
 /**
  * Strip characters that are invalid in Windows and Unix path components,
@@ -52,7 +53,8 @@ export async function writeCoverArt(
 }
 
 /**
- * Build ffmpeg command arguments for writing metadata
+ * Build ffmpeg command arguments for writing metadata.
+ * WAV output carries no cover, because the format allows only one audio stream.
  * @param song - Audio file with metadata
  * @param inputPath - Input file path
  * @param outputPath - Output file path
@@ -72,9 +74,11 @@ export function buildFfmpegCommand(
   const genreValue = song.genre.join(';');
   const composerValue = song.composer.join(';');
 
+  const embedCover = fileExt !== 'wav';
+
   const args: string[] = [
     '-i', inputPath,
-    '-i', coverPath,
+    ...(embedCover ? ['-i', coverPath] : []),
     '-metadata', `title=${song.title}`,
     '-metadata', `artist=${song.artist}`,
     '-metadata', `album=${song.album}`,
@@ -104,19 +108,35 @@ export function buildFfmpegCommand(
     );
   }
 
-  // Add cover art and copy codecs (no re-encoding)
-  args.push(
-    '-map', '0:a',      // Map audio from first input
-    '-map', '1:0',      // Map cover art from second input
-    '-c:a', 'copy',     // Copy audio codec (no re-encoding)
-    '-c:v', 'copy',     // Copy video/image codec (no re-encoding)
-    '-metadata:s:v', 'title=Album cover',
-    '-metadata:s:v', 'comment=Cover (front)',
-    '-y',               // Overwrite output file without asking
-    outputPath
-  );
+  // Copy the audio without re-encoding
+  args.push('-map', '0:a', '-c:a', 'copy');
+
+  if (embedCover) {
+    args.push(
+      '-map', '1:0',
+      '-c:v', 'copy',
+      '-disposition:v', 'attached_pic',   // FLAC drops the image without this
+      '-metadata:s:v', 'title=Album cover',
+      '-metadata:s:v', 'comment=Cover (front)'
+    );
+  }
+
+  args.push('-y', outputPath);
 
   return args;
+}
+
+async function runFfmpeg(args: string[], fileName: string): Promise<void> {
+  const { code, stderr } = await new Deno.Command('ffmpeg', {
+    args,
+    stdout: 'null',
+    stderr: 'piped'
+  }).output();
+
+  if (code !== 0) {
+    console.error(`[MetadataWriter] ffmpeg failed for ${fileName}:`, new TextDecoder().decode(stderr));
+    throw new Error('ffmpeg processing failed.');
+  }
 }
 
 /**
@@ -161,26 +181,32 @@ export async function writeMetadataToFile(
   const inputPath = `${tempDir}/${song.fileName}`;
   const tempOutputPath = `${tempDir}/processed_${song.fileName}`;
 
+  const pngCoverPath = `${coverPath}.png`;
+
   // 5. Build and execute ffmpeg command
-  const ffmpegArgs = buildFfmpegCommand(song, inputPath, tempOutputPath, coverPath);
-
   try {
-    const command = new Deno.Command('ffmpeg', {
-      args: ffmpegArgs,
-      stdout: 'piped',
-      stderr: 'piped'
-    });
+    // JPEG and PNG can be embedded in every tag format; convert anything else (WebP, GIF)
+    let embedPath = coverPath;
+    let mimeType = song.cover.format!;
+    if (!/^image\/(jpe?g|png)$/i.test(mimeType)) {
+      embedPath = pngCoverPath;
+      mimeType = 'image/png';
+      await runFfmpeg(['-i', coverPath, '-frames:v', '1', '-y', embedPath], song.fileName);
+    }
 
-    const { code, stderr } = await command.output();
+    await runFfmpeg(buildFfmpegCommand(song, inputPath, tempOutputPath, embedPath), song.fileName);
 
-    if (code !== 0) {
-      const errorMessage = new TextDecoder().decode(stderr);
-      console.error(`[MetadataWriter] ffmpeg failed for ${song.fileName}:`, errorMessage);
-      throw new Error('ffmpeg processing failed.');
+    if (ext === 'wav') {
+      const cover = { mimeType, data: Deno.readFileSync(embedPath) };
+      await appendId3Chunk(tempOutputPath, buildId3Tag(song, cover));
     }
   } catch (error) {
-    try { Deno.removeSync(coverPath); } catch { /* ignore */ }
+    for (const path of [coverPath, tempOutputPath]) {
+      try { Deno.removeSync(path); } catch { /* ignore */ }
+    }
     throw error;
+  } finally {
+    try { Deno.removeSync(pngCoverPath); } catch { /* only exists for converted covers */ }
   }
 
   // 6. Move processed file to library (fall back to copy+delete across device boundaries)
