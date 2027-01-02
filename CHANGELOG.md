@@ -1,3 +1,14 @@
+## [1.2.2-E.1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.2.1...v1.2.2-E.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* Accept # and % in uploaded filenames ([24c1af7](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/24c1af7d8f689ebc3faab001908ba61f47c29269)), closes [#1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/issues/1)
+* Load the app when a page is reloaded or opened directly ([9996710](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/999671005eb308408dcd36e179922594f864187f))
+* Restore the plain style of the album fields ([6403783](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/6403783e19f3fdb1c75f93846386e7c6d7fd8200))
+* Write tags and covers to WAV, FLAC and WebP uploads ([ec71daa](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/ec71daaf8e04611e1d0acdbc550e4b8485ddd0b7))
+* Write WAV tags reliably on newer Deno ([45af3e6](https://github.com/SkyeRangerDelta/PlDyn-Webapp/commit/45af3e6293b22842b52eb9ea71bb37cf7be2df88))
+
 ## [1.2.1](https://github.com/SkyeRangerDelta/PlDyn-Webapp/compare/v1.2.0...v1.2.1) (2026-12-30)
 
 

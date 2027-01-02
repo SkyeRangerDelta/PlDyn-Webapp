@@ -48,7 +48,7 @@ router.post('/clear', async ( ctx ) => {
 
   console.debug( 'Attempting to delete: ' + fileName );
 
-  const tempPath = new URL( `file://${ Deno.cwd() }/temp/audio-uploads/${userId}/${fileName}` );
+  const tempPath = `${ Deno.cwd() }/temp/audio-uploads/${userId}/${fileName}`;
 
   try {
     const stat = Deno.statSync( tempPath );

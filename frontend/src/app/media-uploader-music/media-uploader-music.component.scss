@@ -202,10 +202,15 @@ input[type="file"] {
   .album-field-input {
     width: 90%;
     padding: 0.5rem;
-    border: 1px solid var(--on-surface);
-    background-color: var(--surface-overlay-80);
+    border: 1px solid transparent;
+    background-color: transparent;
     color: var(--on-surface);
     border-radius: var(--input-radius);
+
+    &:hover, &:focus {
+      border-color: var(--on-surface);
+      outline: 0;
+    }
   }
 }
 
@@ -322,7 +327,7 @@ input[type="file"] {
    * Capsule ends match the column-header row above. The empty first
    * cell becomes an orange marker tag ("ALBUM"); the album-name cell
    * carries the title in display type; year/album-artist render as
-   * embedded pill inputs; the cover cell is distinct.
+   * plain editable text; the cover cell is distinct.
    */
   .album-header-row td,
   .media-uploader-music table:nth-of-type(n) .album-header-row td {
@@ -380,9 +385,9 @@ input[type="file"] {
     padding-left: 1.25rem;
   }
 
-  /* Year / Album-artist as visible inline pill inputs */
+  /* Year / Album-artist: plain black text on the band, tinted when active */
   .album-field-input {
-    background: rgba(0, 0, 0, 0.22);
+    background: transparent;
     color: #000;
     border: 0;
     border-radius: 999px;
@@ -393,7 +398,7 @@ input[type="file"] {
     transition: background 0.15s ease;
 
     &::placeholder { color: rgba(0, 0, 0, 0.55); }
-    &:hover { background: rgba(0, 0, 0, 0.32); }
+    &:hover { background: rgba(0, 0, 0, 0.18); }
     &:focus {
       background: #000;
       color: var(--on-surface);

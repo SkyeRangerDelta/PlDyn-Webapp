@@ -511,7 +511,6 @@ describe('MediaUploaderMusicComponent', () => {
     let input: HTMLInputElement;
 
     beforeEach(() => {
-      document.body.classList.add('theme-default');  // field styles use theme variables
       component.songs = [
         makeSong({ fileName: 'a.mp3', year: 0 }),
         makeSong({ fileName: 'b.mp3', year: 0 }),
@@ -521,11 +520,21 @@ describe('MediaUploaderMusicComponent', () => {
       input = fixture.nativeElement.querySelector('input[aria-label="Album year"]');
     });
 
-    afterEach(() => document.body.classList.remove('theme-default'));
-
-    it('should be visibly styled as a field', () => {
-      expect(getComputedStyle(input).borderTopStyle).toBe('solid');
-    });
+    for (const theme of ['theme-default', 'theme-lcars47']) {
+      it(`should be readable and match the plain track fields in ${theme}`, () => {
+        document.body.classList.add(theme);
+        try {
+          const field = getComputedStyle(input);
+          const cell = getComputedStyle(input.parentElement!);
+          const trackField = getComputedStyle(fixture.nativeElement.querySelector('.song-field-input'));
+          expect(field.color).not.toBe(cell.backgroundColor);
+          expect(field.backgroundColor).toBe(trackField.backgroundColor);
+          expect(field.borderTopWidth === '0px' || field.borderTopColor === 'rgba(0, 0, 0, 0)').toBeTrue();
+        } finally {
+          document.body.classList.remove(theme);
+        }
+      });
+    }
 
     it('should set the year on every track and enable the upload', () => {
       expect(component.isFormValid()).toBeFalse();

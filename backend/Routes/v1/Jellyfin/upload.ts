@@ -38,7 +38,8 @@ router.post('/upload', async (ctx) => {
       }
 
       const fileData = new Uint8Array( await file.arrayBuffer() );
-      const filePath = new URL( `file://${Deno.cwd()}/temp/audio-uploads/${userId}/${ file.name }` );
+      // A plain path, because a file:// URL would misread # and % in the name
+      const filePath = `${Deno.cwd()}/temp/audio-uploads/${userId}/${ file.name }`;
 
       try {
         Deno.writeFileSync( filePath, fileData );
